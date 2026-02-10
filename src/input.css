@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #0056b3;
+    --color-secondary: #28a745;
+    --color-accent: #ff6b35;
+    --color-dark: #1a365d;
+    --color-gray-text: #4a5568;
+    --color-light: #f7fafc;
+  }
+
+  body {
+    @apply font-body text-graytext;
+    background: linear-gradient(to bottom, #f8fafc, #e0f2fe);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .hero-bg {
+    background: linear-gradient(135deg, #0056b3, #28a745);
+    clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+  }
+}

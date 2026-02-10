@@ -1,0 +1,170 @@
+/*!
+Theme Name: SG Fluide
+Theme URI: https://sgfluide.ma
+Author: SG Fluide Team
+Author URI: https://sgfluide.ma
+Description: Professional WordPress theme for SG Fluide - Expert en plomberie, climatisation, piscines et fluides industriels au Maroc
+Version: 1.0.0
+Requires at least: 5.9
+Tested up to: 6.4
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: sg-fluide
+Tags: business, professional, services, responsive, custom-menu
+
+SG Fluide is a modern, professional WordPress theme designed for service-based businesses.
+*/
+
+/* 
+===========================================
+IMPORTANT: Main styles are in assets/css/output.css
+This file is required by WordPress for theme recognition.
+===========================================
+*/
+
+/* Screen Reader Text */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.sr-only:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+}
+
+/* WordPress Core Styles */
+.alignleft {
+    float: left;
+    margin-right: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.alignright {
+    float: right;
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.aligncenter {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Sticky Post Badge */
+.sticky {
+    position: relative;
+}
+
+.sticky::before {
+    content: "Featured";
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: #ff6b35;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 10;
+}
+
+/* Gallery Columns */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.gallery-item {
+    margin: 0;
+}
+
+/* Hamburger Menu Styles */
+.hamburger-line {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #0056b3;
+    margin: 5px 0;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.hamburger.active .hamburger-line:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.hamburger.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active .hamburger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Footer Wave */
+.footer-wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.footer-wave svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 40px;
+}
+
+.footer-wave .shape-fill {
+    fill: #f8fafc;
+}
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* WordPress Admin Bar Spacing */
+@media screen and (max-width: 782px) {
+    html {
+        margin-top: 46px !important;
+    }
+}
+
+@media screen and (min-width: 783px) {
+    html {
+        margin-top: 32px !important;
+    }
+}
+
+body.admin-bar #main-header {
+    top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+    body.admin-bar #main-header {
+        top: 46px;
+    }
+}

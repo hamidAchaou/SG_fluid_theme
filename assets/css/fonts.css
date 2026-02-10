@@ -1,0 +1,22 @@
+/* ===============================
+   Google Fonts
+   =============================== */
+
+/* Inter - Body font */
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: swap;
+    src: url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+  }
+  
+  /* Poppins - Headings */
+  @font-face {
+    font-family: "Poppins";
+    font-style: normal;
+    font-weight: 500 800;
+    font-display: swap;
+    src: url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap");
+  }
+  
