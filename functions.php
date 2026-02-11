@@ -56,6 +56,8 @@ add_action('after_setup_theme', 'sg_fluide_setup');
  * Enqueue scripts and styles
  */
 function sg_fluide_scripts() {
+    // ============ STYLES ============
+    
     // Google Fonts
     wp_enqueue_style(
         'sg-fluide-fonts',
@@ -72,13 +74,76 @@ function sg_fluide_scripts() {
         '6.5.1'
     );
     
-    // Main stylesheet
-    wp_enqueue_style(
-        'sg-fluide-style',
-        get_template_directory_uri() . '/assets/css/output.css',
+    // CRITICAL: Tailwind CSS - This is what's missing in your first image!
+    wp_enqueue_script(
+        'tailwind-css',
+        'https://cdn.tailwindcss.com',
         array(),
-        filemtime(get_template_directory() . '/assets/css/output.css')
+        '3.4.1',
+        false // Load in head for critical styles
     );
+    
+    // Custom Tailwind Config
+    wp_add_inline_script('tailwind-css', '
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#0056b3",
+                        secondary: "#28a745",
+                        accent: "#ff6b35",
+                        dark: "#1a365d",
+                        graytext: "#4a5568",
+                        light: "#f7fafc",
+                    },
+                    fontFamily: {
+                        heading: ["Poppins", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                    },
+                    animation: {
+                        fadeIn: "fadeIn 1.2s ease-in-out",
+                        slideUp: "slideUp 0.8s ease-out",
+                        pulseGlow: "pulseGlow 2s infinite",
+                        float: "float 3s ease-in-out infinite",
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            "0%": { opacity: "0" },
+                            "100%": { opacity: "1" },
+                        },
+                        slideUp: {
+                            "0%": { transform: "translateY(30px)", opacity: "0" },
+                            "100%": { transform: "translateY(0)", opacity: "1" },
+                        },
+                        pulseGlow: {
+                            "0%, 100%": { boxShadow: "0 0 0 0 rgba(0, 86, 179, 0.4)" },
+                            "50%": { boxShadow: "0 0 20px 10px rgba(0, 86, 179, 0)" },
+                        },
+                        float: {
+                            "0%, 100%": { transform: "translateY(0)" },
+                            "50%": { transform: "translateY(-10px)" },
+                        },
+                    },
+                    boxShadow: {
+                        magical: "0 10px 30px -10px rgba(0, 86, 179, 0.5)",
+                        card: "0 4px 20px rgba(0, 0, 0, 0.1)",
+                        deep: "0 20px 50px -15px rgba(0, 0, 0, 0.2)",
+                    },
+                },
+            },
+        };
+    ');
+    
+    // Main stylesheet (your compiled CSS)
+    $css_file = get_template_directory() . '/assets/css/output.css';
+    if (file_exists($css_file)) {
+        wp_enqueue_style(
+            'sg-fluide-style',
+            get_template_directory_uri() . '/assets/css/output.css',
+            array(),
+            filemtime($css_file)
+        );
+    }
     
     // Main theme stylesheet (style.css)
     wp_enqueue_style(
@@ -87,8 +152,113 @@ function sg_fluide_scripts() {
         array('sg-fluide-style'),
         wp_get_theme()->get('Version')
     );
+    
+    // ============ SCRIPTS ============
+    
+    // Custom slider script
+    wp_enqueue_script(
+        'sg-fluide-slider',
+        get_template_directory_uri() . '/assets/js/slider.js',
+        array(), // No dependencies
+        '1.0.1',
+        true // Load in footer
+    );
+    
+    // Custom CSS for animations that might not be in Tailwind
+    wp_add_inline_style('sg-fluide-main-style', '
+        body {
+            background: linear-gradient(to bottom, #f8fafc, #e0f2fe);
+            font-family: "Inter", sans-serif;
+            color: #4a5568;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #0056b3, #28a745);
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+        }
+        
+        .animate-slideUp {
+            animation: slideUp 0.8s ease-out;
+        }
+        
+        .delay-300 {
+            animation-delay: 300ms;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        #after-container {
+            clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+            will-change: clip-path;
+            transition: clip-path 0.05s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+        
+        .slider-handle {
+            z-index: 30;
+            will-change: left;
+            transition: left 0.05s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+        
+        .slider-handle:focus {
+            outline: 2px solid rgba(255, 255, 255, 0.6);
+            outline-offset: 4px;
+            border-radius: 9999px;
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+        
+        .slider-handle:hover .fa-arrows-left-right {
+            animation: wiggle 0.5s ease-in-out;
+        }
+    ');
 }
 add_action('wp_enqueue_scripts', 'sg_fluide_scripts');
+
+/**
+ * Add preconnect for external resources
+ */
+function sg_fluide_resource_hints($urls, $relation_type) {
+    if ('preconnect' === $relation_type) {
+        $urls[] = 'https://cdn.tailwindcss.com';
+        $urls[] = 'https://fonts.googleapis.com';
+        $urls[] = 'https://fonts.gstatic.com';
+        $urls[] = 'https://cdnjs.cloudflare.com';
+    }
+    return $urls;
+}
+add_filter('wp_resource_hints', 'sg_fluide_resource_hints', 10, 2);
+
+/**
+ * Enqueue slider script specifically
+ */
+function sg_fluide_slider_script() {
+    // Only enqueue on pages that need it
+    if (is_front_page() || is_page_template('template-parts/hero-section.php')) {
+        wp_enqueue_script(
+            'sg-fluide-slider',
+            get_template_directory_uri() . '/assets/js/slider.js',
+            array(), // No dependencies
+            '1.0.0',
+            true // Load in footer
+        );
+        
+        // Add inline script to initialize slider
+        wp_add_inline_script('sg-fluide-slider', '
+            document.addEventListener("DOMContentLoaded", function() {
+                if (typeof ImageSlider !== "undefined") {
+                    new ImageSlider();
+                }
+            });
+        ');
+    }
+}
+add_action('wp_enqueue_scripts', 'sg_fluide_slider_script');
 
 /**
  * Customizer settings
