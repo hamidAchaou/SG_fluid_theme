@@ -77,7 +77,16 @@ function sg_fluide_enqueue_assets(): void
             [],
             THEME_VERSION
         );
-
+        
+        /**
+         * Projects Section CSS
+         */
+        wp_enqueue_style(
+            'sg-fluide-projects',
+            THEME_ASSETS . '/css/sections/projects.css',
+            [],
+            THEME_VERSION
+        );
 
         /**
          * Services Section JS
@@ -96,6 +105,17 @@ function sg_fluide_enqueue_assets(): void
         wp_enqueue_script(
             'sg-fluide-about',
             THEME_ASSETS . '/js/sections/about.js',
+            [],
+            THEME_VERSION,
+            true
+        );
+
+        /**
+         * Projects Section JS (Optional)
+         */
+        wp_enqueue_script(
+            'sg-fluide-projects',
+            THEME_ASSETS . '/js/sections/projects.js',
             [],
             THEME_VERSION,
             true
