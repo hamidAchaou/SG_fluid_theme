@@ -1,10 +1,13 @@
 <?php
+
 defined('ABSPATH') || exit;
 
 function sg_fluide_enqueue_assets(): void
 {
     /**
-     * Main CSS (Tailwind Compiled)
+     * ==============================
+     * Main Tailwind CSS (Compiled)
+     * ==============================
      */
     $css_file = THEME_DIR . '/assets/css/output.css';
 
@@ -15,14 +18,10 @@ function sg_fluide_enqueue_assets(): void
         file_exists($css_file) ? filemtime($css_file) : THEME_VERSION
     );
 
-    wp_enqueue_style(
-        'sg-fluide-slider',
-        THEME_ASSETS . '/css/slider.css',
-        [],
-        THEME_VERSION
-    );
     /**
-     * Font Awesome
+     * ==============================
+     * Font Awesome (Icons)
+     * ==============================
      */
     wp_enqueue_style(
         'font-awesome',
@@ -32,12 +31,71 @@ function sg_fluide_enqueue_assets(): void
     );
 
     /**
-     * Slider Script (ONLY when needed)
+     * ==============================
+     * Front Page Only Assets
+     * ==============================
      */
     if (is_front_page()) {
+
+        /**
+         * Slider CSS
+         */
+        wp_enqueue_style(
+            'sg-fluide-slider',
+            THEME_ASSETS . '/css/slider.css',
+            [],
+            THEME_VERSION
+        );
+
+        /**
+         * Slider JS
+         */
         wp_enqueue_script(
             'sg-fluide-slider',
             THEME_ASSETS . '/js/slider.js',
+            [],
+            THEME_VERSION,
+            true
+        );
+
+        /**
+         * Services Section CSS
+         */
+        wp_enqueue_style(
+            'sg-fluide-services',
+            THEME_ASSETS . '/css/sections/services.css',
+            [],
+            THEME_VERSION
+        );
+
+        /**
+         * About Section CSS
+         */
+        wp_enqueue_style(
+            'sg-fluide-about',
+            THEME_ASSETS . '/css/sections/about.css',
+            [],
+            THEME_VERSION
+        );
+
+
+        /**
+         * Services Section JS
+         */
+        wp_enqueue_script(
+            'sg-fluide-services',
+            THEME_ASSETS . '/js/sections/services.js',
+            [],
+            THEME_VERSION,
+            true
+        );
+
+        /**
+         * About Section JS (Optional)
+         */
+        wp_enqueue_script(
+            'sg-fluide-about',
+            THEME_ASSETS . '/js/sections/about.js',
             [],
             THEME_VERSION,
             true
