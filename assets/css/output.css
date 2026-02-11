@@ -754,12 +754,40 @@ h1, h2, h3, h4, h5, h6 {
   right: 0px;
 }
 
+.bottom-5 {
+  bottom: 1.25rem;
+}
+
+.right-5 {
+  right: 1.25rem;
+}
+
+.top-5 {
+  top: 1.25rem;
+}
+
 .z-10 {
   z-index: 10;
 }
 
 .z-50 {
   z-index: 50;
+}
+
+.z-20 {
+  z-index: 20;
+}
+
+.z-\[10000\] {
+  z-index: 10000;
+}
+
+.z-\[9998\] {
+  z-index: 9998;
+}
+
+.z-\[9999\] {
+  z-index: 9999;
 }
 
 .m-0 {
@@ -980,6 +1008,22 @@ h1, h2, h3, h4, h5, h6 {
   height: 500px;
 }
 
+.h-3 {
+  height: 0.75rem;
+}
+
+.h-11 {
+  height: 2.75rem;
+}
+
+.h-\[350px\] {
+  height: 350px;
+}
+
+.max-h-\[90vh\] {
+  max-height: 90vh;
+}
+
 .min-h-screen {
   min-height: 100vh;
 }
@@ -1049,6 +1093,18 @@ h1, h2, h3, h4, h5, h6 {
   width: fit-content;
 }
 
+.w-3 {
+  width: 0.75rem;
+}
+
+.w-11 {
+  width: 2.75rem;
+}
+
+.w-\[95\%\] {
+  width: 95%;
+}
+
 .max-w-7xl {
   max-width: 80rem;
 }
@@ -1063,6 +1119,10 @@ h1, h2, h3, h4, h5, h6 {
 
 .max-w-3xl {
   max-width: 48rem;
+}
+
+.max-w-\[1000px\] {
+  max-width: 1000px;
 }
 
 .flex-1 {
@@ -1100,6 +1160,12 @@ h1, h2, h3, h4, h5, h6 {
 
 .translate-y-48 {
   --tw-translate-y: 12rem;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.scale-125 {
+  --tw-scale-x: 1.25;
+  --tw-scale-y: 1.25;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
@@ -1149,6 +1215,10 @@ h1, h2, h3, h4, h5, h6 {
 
 .cursor-col-resize {
   cursor: col-resize;
+}
+
+.cursor-pointer {
+  cursor: pointer;
 }
 
 .select-none {
@@ -1261,6 +1331,10 @@ h1, h2, h3, h4, h5, h6 {
   overflow: hidden;
 }
 
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
 .rounded {
   border-radius: 0.25rem;
 }
@@ -1303,6 +1377,10 @@ h1, h2, h3, h4, h5, h6 {
 
 .border-l-4 {
   border-left-width: 4px;
+}
+
+.border-none {
+  border-style: none;
 }
 
 .border-gray-100 {
@@ -1354,6 +1432,22 @@ h1, h2, h3, h4, h5, h6 {
 
 .border-primary\/10 {
   border-color: rgb(0 86 179 / 0.1);
+}
+
+.border-accent\/30 {
+  border-color: rgb(255 107 53 / 0.3);
+}
+
+.border-gray-500\/30 {
+  border-color: rgb(107 114 128 / 0.3);
+}
+
+.border-primary\/30 {
+  border-color: rgb(0 86 179 / 0.3);
+}
+
+.border-secondary\/30 {
+  border-color: rgb(40 167 69 / 0.3);
 }
 
 .bg-black\/60 {
@@ -1501,6 +1595,30 @@ h1, h2, h3, h4, h5, h6 {
 .bg-light {
   --tw-bg-opacity: 1;
   background-color: rgb(247 250 252 / var(--tw-bg-opacity, 1));
+}
+
+.bg-accent\/15 {
+  background-color: rgb(255 107 53 / 0.15);
+}
+
+.bg-gray-500\/15 {
+  background-color: rgb(107 114 128 / 0.15);
+}
+
+.bg-primary\/15 {
+  background-color: rgb(0 86 179 / 0.15);
+}
+
+.bg-secondary\/15 {
+  background-color: rgb(40 167 69 / 0.15);
+}
+
+.bg-white\/50 {
+  background-color: rgb(255 255 255 / 0.5);
+}
+
+.bg-black\/80 {
+  background-color: rgb(0 0 0 / 0.8);
 }
 
 .bg-gradient-to-r {
@@ -2022,6 +2140,10 @@ h1, h2, h3, h4, h5, h6 {
   color: rgb(75 85 99 / var(--tw-text-opacity, 1));
 }
 
+.text-white\/80 {
+  color: rgb(255 255 255 / 0.8);
+}
+
 .no-underline {
   text-decoration-line: none;
 }
@@ -2169,9 +2291,20 @@ h1, h2, h3, h4, h5, h6 {
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
+.hover\:rotate-90:hover {
+  --tw-rotate: 90deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
 .hover\:scale-105:hover {
   --tw-scale-x: 1.05;
   --tw-scale-y: 1.05;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.hover\:scale-110:hover {
+  --tw-scale-x: 1.1;
+  --tw-scale-y: 1.1;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
@@ -2196,6 +2329,11 @@ h1, h2, h3, h4, h5, h6 {
 
 .hover\:bg-primary\/5:hover {
   background-color: rgb(0 86 179 / 0.05);
+}
+
+.hover\:bg-white:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
 }
 
 .hover\:text-blue-700:hover {
@@ -2418,6 +2556,10 @@ h1, h2, h3, h4, h5, h6 {
 
   .md\:aspect-\[5\/4\] {
     aspect-ratio: 5/4;
+  }
+
+  .md\:h-\[450px\] {
+    height: 450px;
   }
 
   .md\:grid-cols-2 {
