@@ -117,7 +117,7 @@
             <div class="space-y-6 animate-slideUp delay-100">
                 <!-- Main Image Card -->
                 <div class="relative rounded-3xl overflow-hidden shadow-2xl">
-                    <img src="https://images.pexels.com/photos/5867451/pexels-photo-5867451.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+                    <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/about-image.jpg' ); ?>"
                         alt="Équipe SG Fluide - Experts en plomberie et climatisation"
                         class="w-full h-[400px] object-cover" loading="lazy">
                     <div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/20 to-transparent"></div>

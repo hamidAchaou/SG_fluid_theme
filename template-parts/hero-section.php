@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Hero Section – SG Fluide
  */
@@ -81,14 +82,14 @@
                         id="image-slider">
 
                         <!-- Before Image -->
-                        <img src="https://images.pexels.com/photos/5878707/pexels-photo-5878707.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+                        <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/hero-image-after.jpg' ); ?>"
                             alt="Avant rénovation - système vétuste"
                             class="absolute inset-0 w-full h-full object-cover select-none" loading="lazy" width="800"
                             height="600" decoding="async" draggable="false">
 
                         <!-- After Image Container -->
                         <div class="absolute inset-0 overflow-hidden" id="after-container">
-                            <img src="https://images.pexels.com/photos/19227243/pexels-photo-19227243/free-photo-of-luxury-bathroom-with-a-shower.jpeg?auto=compress&cs=tinysrgb&w=800&h=600&fit=crop"
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/hero-image-before.jpg'); ?>"
                                 alt="Après rénovation - installation moderne"
                                 class="w-full h-full object-cover select-none" loading="lazy" width="800" height="600"
                                 decoding="async" draggable="false">

@@ -55,9 +55,17 @@
     --transition-base: 0.3s ease;
     --transition-slow: 0.4s ease;
   
-    /* -------- Z-INDEX -------- */
-    --z-header: 100;
-    --z-overlay: 9998;
-    --z-modal: 9999;
+  /* Z-INDEX - Not in Tailwind */
+  --z-header: 50;
+  --z-dropdown: 100;
+  --z-overlay: 9998;
+  --z-modal: 9999;
+  --z-toast: 10000;
+
+  /* CUSTOM GRADIENTS - Extend Tailwind */
+  --gradient-cta: linear-gradient(135deg, #0056b3 0%, #28a745 50%, #ff6b35 100%);
+  
+  /* CUSTOM TRANSITIONS - Not in Tailwind */
+  --transition-bounce: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
   

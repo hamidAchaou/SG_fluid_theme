@@ -1,7 +1,7 @@
-<!-- CONTACT SECTION -->
+<!-- CONTACT SECTION - Using existing Tailwind config -->
 <section class="py-24 bg-gradient-to-br from-light via-white to-light relative overflow-hidden" id="contact">
 
-    <!-- Background decorative elements -->
+    <!-- Background decorative elements - Using Tailwind classes -->
     <div class="absolute inset-0 pointer-events-none">
         <div class="absolute top-20 left-10 w-80 h-80 bg-primary/5 rounded-full blur-3xl"></div>
         <div class="absolute bottom-20 right-10 w-80 h-80 bg-accent/5 rounded-full blur-3xl"></div>
@@ -12,8 +12,8 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-        <!-- Section Header -->
-        <div class="text-center mb-16">
+        <!-- Section Header - Using Tailwind animations -->
+        <div class="text-center mb-16 animate-slideUp">
             <span
                 class="inline-block px-5 py-2 bg-gradient-to-r from-primary/10 to-accent/10 text-primary rounded-full text-sm font-semibold tracking-wide mb-5 shadow-sm">
                 <i class="fas fa-headset mr-2" aria-hidden="true"></i>
@@ -30,13 +30,13 @@
             </p>
         </div>
 
-        <!-- Main Grid - Contact Info & Form -->
+        <!-- Main Grid -->
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
 
-            <!-- LEFT COLUMN - Contact Information -->
+            <!-- LEFT COLUMN - Contact Cards -->
             <div class="space-y-8">
 
-                <!-- Phone Card -->
+                <!-- Phone Card - Using Tailwind classes -->
                 <div
                     class="contact-card group bg-white rounded-3xl p-8 shadow-card hover:shadow-magical transition-all duration-300 border border-gray-100">
                     <div class="flex items-start gap-5">
@@ -171,22 +171,20 @@
                         Suivez-nous
                     </h4>
                     <div class="flex justify-center items-center gap-4">
+                        <?php
+                        $socials = [
+                            ['facebook-f', 'Facebook'],
+                            ['instagram', 'Instagram'],
+                            ['linkedin-in', 'LinkedIn'],
+                            ['youtube', 'YouTube']
+                        ];
+                        foreach ($socials as $social): ?>
                         <a href="#"
-                            class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1">
-                            <i class="fab fa-facebook-f text-xl"></i>
+                            class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1"
+                            aria-label="Suivez-nous sur <?php echo $social[1]; ?>">
+                            <i class="fab fa-<?php echo $social[0]; ?> text-xl"></i>
                         </a>
-                        <a href="#"
-                            class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1">
-                            <i class="fab fa-instagram text-xl"></i>
-                        </a>
-                        <a href="#"
-                            class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1">
-                            <i class="fab fa-linkedin-in text-xl"></i>
-                        </a>
-                        <a href="#"
-                            class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-1">
-                            <i class="fab fa-youtube text-xl"></i>
-                        </a>
+                        <?php endforeach; ?>
                     </div>
                 </div>
 
@@ -196,8 +194,9 @@
                     <iframe
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.512!2d-7.589!3d33.573!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7cd4778a113b3%3A0xcbd4c3c2d1b4c8b0!2sCasablanca%2C%20Maroc!5e0!3m2!1sfr!2sma!4v1698765432100"
                         width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade" title="SG Fluide - Carte de localisation"
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></iframe>
+                        referrerpolicy="no-referrer-when-downgrade" title="SG Fluide - Localisation"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </iframe>
                 </div>
             </div>
 
@@ -225,15 +224,15 @@
                             Demande de Devis
                         </h3>
                         <p class="text-graytext">
-                            Remplissez le formulaire, nous vous répondrons sous <span
-                                class="font-semibold text-primary">2 heures</span>
+                            Remplissez le formulaire, nous vous répondrons sous
+                            <span class="font-semibold text-primary">2 heures</span>
                         </p>
                     </div>
 
                     <!-- Form -->
                     <form class="space-y-6" id="contact-form">
 
-                        <!-- Name & Phone Grid -->
+                        <!-- Name & Phone -->
                         <div class="grid md:grid-cols-2 gap-6">
                             <div>
                                 <label for="name" class="block text-sm font-semibold text-dark mb-2">
@@ -304,7 +303,7 @@
                             </div>
                         </div>
 
-                        <!-- Project Description -->
+                        <!-- Message -->
                         <div>
                             <label for="message" class="block text-sm font-semibold text-dark mb-2">
                                 Description du projet <span class="text-primary">*</span>
@@ -320,7 +319,7 @@
                             </div>
                         </div>
 
-                        <!-- Contact Preferences -->
+                        <!-- Contact Preference -->
                         <div class="bg-light/50 p-5 rounded-xl border border-gray-100">
                             <p class="text-sm font-semibold text-dark mb-3 flex items-center">
                                 <i class="fas fa-bell text-primary mr-2"></i>
@@ -345,7 +344,7 @@
                             </div>
                         </div>
 
-                        <!-- Submit Button -->
+                        <!-- Submit -->
                         <button type="submit"
                             class="w-full bg-gradient-to-r from-primary to-secondary text-white py-5 px-8 rounded-xl text-lg font-semibold shadow-lg hover:shadow-magical transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-3 group/btn">
                             <span>Envoyer ma demande</span>
@@ -353,7 +352,7 @@
                                 class="fas fa-paper-plane group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform duration-300"></i>
                         </button>
 
-                        <!-- Form Footer -->
+                        <!-- Footer -->
                         <div class="text-center mt-6">
                             <div class="flex items-center justify-center gap-2 text-sm text-gray-500">
                                 <i class="fas fa-shield-alt text-primary"></i>
@@ -407,3 +406,65 @@
         </div>
     </div>
 </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const contactForm = document.getElementById('contact-form');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Simple validation
+            let isValid = true;
+            const required = ['name', 'phone', 'email', 'service', 'message'];
+
+            required.forEach(field => {
+                const input = document.getElementById(field);
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.classList.add('border-red-500', 'bg-red-50');
+                    setTimeout(() => {
+                        input.classList.remove('border-red-500', 'bg-red-50');
+                    }, 3000);
+                }
+            });
+
+            if (!isValid) {
+                showToast('error', 'Formulaire incomplet',
+                    'Veuillez remplir tous les champs obligatoires');
+                return;
+            }
+
+            // Success
+            showToast('success', 'Demande envoyée !', 'Nous vous répondrons sous 2 heures');
+            this.reset();
+
+            // Here you would send the form data
+            console.log('Form submitted');
+        });
+    }
+
+    function showToast(type, title, message) {
+        const toast = document.createElement('div');
+        toast.className = `fixed top-5 right-5 px-6 py-4 rounded-xl shadow-lg animate-slideUp text-white ${
+            type === 'success' ? 'bg-gradient-to-r from-primary to-secondary' : 'bg-red-500'
+        }`;
+
+        toast.innerHTML = `
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                    <i class="fas fa-${type === 'success' ? 'check' : 'exclamation-circle'} text-white text-xl"></i>
+                </div>
+                <div>
+                    <p class="font-semibold">${title}</p>
+                    <p class="text-sm opacity-90">${message}</p>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 5000);
+    }
+});
+</script>
