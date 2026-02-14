@@ -1,38 +1,28 @@
-  /* About section specific animations */
-  .about-card {
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+/* ===============================
+   ABOUT SECTION EFFECTS
+   =============================== */
+
+   .about-card {
+    transition: transform .4s var(--transition-bounce),
+                box-shadow .4s ease;
   }
+  
   .about-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 20px 40px -12px rgba(0, 86, 179, 0.2);
+    box-shadow: var(--shadow-soft);
   }
-  .about-icon-wrapper {
-    transition: all 0.3s ease;
+  
+  .about-icon {
+    transition: transform .3s ease, background .3s ease;
   }
-  .about-card:hover .about-icon-wrapper {
+  
+  .about-card:hover .about-icon {
     transform: scale(1.1) rotate(5deg);
-    background: linear-gradient(135deg, #0056b3, #28a745);
+    background: var(--gradient-primary);
+    color: #fff;
   }
-  .about-card:hover .about-icon-wrapper i {
-    color: white !important;
-  }
-  .stat-item {
-    transition: all 0.3s ease;
-  }
-  .stat-item:hover {
-    transform: scale(1.05);
-  }
-  .timeline-dot {
-    box-shadow: 0 0 0 0 rgba(0, 86, 179, 0.4);
+  
+  .about-timeline-dot {
     animation: pulse 2s infinite;
   }
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(0, 86, 179, 0.4); }
-    70% { box-shadow: 0 0 0 10px rgba(0, 86, 179, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(0, 86, 179, 0); }
-  }
-  .delay-100 { animation-delay: 0.1s; }
-  .delay-200 { animation-delay: 0.2s; }
-  .delay-300 { animation-delay: 0.3s; }
-  .delay-400 { animation-delay: 0.4s; }
-  .delay-500 { animation-delay: 0.5s; }
+  

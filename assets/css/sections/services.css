@@ -1,82 +1,21 @@
-.sg-services-section {
-    padding: 6rem 0;
-    background: #fff;
+/* ===============================
+   SERVICES SECTION EFFECTS
+   =============================== */
+
+   .service-card {
+    transition: transform .3s ease, box-shadow .3s ease;
   }
   
-  .sg-services-container {
-    max-width: 1200px;
-    margin: auto;
-    padding: 0 1rem;
-  }
-  
-  .sg-services-header {
-    text-align: center;
-    margin-bottom: 4rem;
-  }
-  
-  .sg-services-badge {
-    display: inline-block;
-    padding: 0.6rem 1.2rem;
-    border-radius: 999px;
-    background: rgba(0, 86, 179, 0.08);
-    font-weight: 600;
-    color: #0056b3;
-  }
-  
-  .sg-services-title {
-    font-size: 2.8rem;
-    font-weight: 800;
-    margin-top: 1rem;
-  }
-  
-  .sg-services-title span {
-    color: #0056b3;
-  }
-  
-  .sg-services-grid {
-    display: grid;
-    gap: 2rem;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  }
-  
-  .sg-service-card {
-    padding: 2rem;
-    border-radius: 1.5rem;
-    border: 1px solid #eee;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-  
-  .sg-service-card:hover {
+  .service-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 15px 40px rgba(0, 86, 179, 0.15);
+    box-shadow: var(--shadow-soft);
   }
   
-  .sg-service-icon {
-    width: 70px;
-    height: 70px;
-    border-radius: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 86, 179, 0.08);
-    font-size: 2rem;
-    margin-bottom: 1.5rem;
+  .service-icon {
+    transition: transform .3s ease;
   }
   
-  .sg-service-tags span {
-    display: inline-block;
-    font-size: 0.75rem;
-    padding: 0.3rem 0.8rem;
-    margin: 0.3rem;
-    border-radius: 999px;
-    background: rgba(0, 86, 179, 0.08);
-    color: #0056b3;
-  }
-  
-  .sg-service-link {
-    display: inline-block;
-    margin-top: 1.2rem;
-    font-weight: 600;
-    color: #0056b3;
+  .service-card:hover .service-icon {
+    transform: scale(1.1) rotate(5deg);
   }
   

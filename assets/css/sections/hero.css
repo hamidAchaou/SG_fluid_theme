@@ -1,0 +1,92 @@
+/* ===============================
+   HERO SECTION – EXACT MATCH
+   =============================== */
+
+/* === MAIN HERO BACKGROUND === */
+.hero-bg {
+    background: var(--gradient-primary);
+    clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+  }
+  
+  /* === RADIAL DECORATION === */
+  .hero-bg + div .hero-radial,
+  .hero-bg .hero-radial-bg {
+    background: radial-gradient(
+      circle at 30% 70%,
+      rgba(255, 255, 255, 0.3) 0%,
+      transparent 60%
+    );
+  }
+  
+  /* === CTA BUTTON === */
+  .hero-bg a.bg-white {
+    color: var(--color-primary);
+  }
+  
+  /* === GLASS CONTAINER RIGHT === */
+  .hero-bg .backdrop-blur-sm {
+    background: rgba(26, 54, 93, 0.5);
+  }
+  
+  /* === SLIDER HANDLE LINE === */
+  .slider-handle::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      to bottom,
+      #ffffff,
+      rgba(255, 255, 255, 0.8),
+      #ffffff
+    );
+  }
+  
+  /* === SLIDER HANDLE BUTTON === */
+  .slider-handle .rounded-full {
+    background: linear-gradient(135deg, #ffffff, #e5e7eb);
+  }
+  
+  /* === SLIDER INNER ICON === */
+  .slider-handle .rounded-full > div {
+    background: linear-gradient(
+      135deg,
+      var(--color-primary),
+      var(--color-accent)
+    );
+  }
+  
+  /* === AVANT LABEL === */
+  .hero-bg .fa-history {
+    color: #fca5a5;
+  }
+  
+  /* === APRÈS LABEL === */
+  .hero-bg .fa-sparkles {
+    color: #fde047;
+  }
+  
+  /* === FLOATING EXPERIENCE CARD ICON === */
+  .hero-bg .fa-calendar-alt {
+    color: #ffffff;
+  }
+  
+  .hero-bg .animate-float > div > div:first-child {
+    background: linear-gradient(
+      135deg,
+      var(--color-primary),
+      var(--color-accent)
+    );
+  }
+  
+  /* === EXPERIENCE TEXT COLORS === */
+  .hero-bg .animate-float p:first-child {
+    color: var(--color-dark);
+  }
+  
+  .hero-bg .animate-float p:last-child {
+    color: var(--color-gray-text);
+  }
+  

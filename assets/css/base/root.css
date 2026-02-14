@@ -1,0 +1,35 @@
+/* ===============================
+   ROOT DESIGN TOKENS
+   =============================== */
+
+:root {
+  /* COLORS */
+  --color-primary: #0056b3;
+  --color-secondary: #28a745;
+  --color-accent: #ff6b35;
+  --color-dark: #1a365d;
+  --color-gray-text: #4a5568;
+  --color-light: #f7fafc;
+
+  /* GRADIENTS */
+  --gradient-primary: linear-gradient(135deg, #0056b3, #28a745);
+  --gradient-hero: linear-gradient(to bottom, #f8fafc, #e0f2fe);
+
+  /* FONTS */
+  --font-heading: "Poppins", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* SHADOWS */
+  --shadow-soft: 0 10px 30px -10px rgba(0, 86, 179, 0.25);
+  --shadow-deep: 0 20px 50px -15px rgba(0, 0, 0, 0.2);
+
+  /* TRANSITIONS */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-bounce: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* Z-INDEX */
+  --z-header: 50;
+  --z-overlay: 9998;
+  --z-modal: 9999;
+}

@@ -1,51 +1,41 @@
-  /* Only project card animations - modal uses pure Tailwind */
-  .project-card {
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+/* ===============================
+   PROJECTS SECTION EFFECTS
+   =============================== */
+
+   .project-card {
+    transition: transform .4s var(--transition-bounce),
+                box-shadow .4s ease;
     cursor: pointer;
-    opacity: 1;
-    transform: translateY(0);
   }
+  
   .project-card:hover {
     transform: translateY(-12px) scale(1.02);
-    box-shadow: 0 30px 60px -15px rgba(0, 86, 179, 0.3);
+    box-shadow: var(--shadow-deep);
   }
-  .project-image-wrapper {
-    overflow: hidden;
-    position: relative;
+  
+  .project-image {
+    transition: transform .6s ease;
   }
+  
   .project-card:hover .project-image {
     transform: scale(1.1);
   }
-  .project-image {
-    transition: transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
-  }
+  
   .project-overlay {
-    background: linear-gradient(to top, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.3), transparent);
     opacity: 0;
-    transition: opacity 0.4s ease;
+    transition: opacity .4s ease;
   }
+  
   .project-card:hover .project-overlay {
     opacity: 1;
   }
+  
   .filter-btn {
-    transition: all 0.3s ease;
+    transition: all .3s ease;
   }
+  
   .filter-btn.active {
-    background: linear-gradient(135deg, #0056b3, #28a745);
-    color: white;
-    border-color: transparent;
-    box-shadow: 0 10px 20px -5px rgba(0, 86, 179, 0.4);
+    background: var(--gradient-primary);
+    color: #fff;
   }
-  .view-project-trigger::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: #0056b3;
-    transition: width 0.3s ease;
-  }
-  .view-project-trigger:hover::after {
-    width: 100%;
-  }
+  
